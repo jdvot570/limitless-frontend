@@ -1,0 +1,42 @@
+User-agent: *
+Allow: /
+Crawl-delay: 1
+
+# Allow all language versions
+Allow: /en/
+Allow: /fr/
+Allow: /nl/
+
+# Disallow admin/internal paths
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /private/
+
+Sitemap: https://limitless.today/sitemap.xml
+
+# Block AI crawlers while allowing beneficial bots
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+# Allow beneficial SEO bots
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
