@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Limitless Web
 
-## Getting Started
+Modern health and biomarker testing platform built with Next.js 15.4.6, featuring complete brand redesign, internationalization, and performance optimizations.
 
-First, run the development server:
+## 🚀 Features
+
+- **Modern Design System** - Limitless.today brand colors with dark mode support
+- **Internationalization** - Support for English, French, and Dutch
+- **Component Library** - shadcn/ui components built on Radix UI
+- **Authentication** - NextAuth.js with Prisma adapter
+- **SEO Optimized** - Structured data, OpenGraph, and performance optimization
+- **Responsive Design** - Mobile-first approach with Framer Motion animations
+
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 15.4.6 with App Router
+- **Styling**: Tailwind CSS v4
+- **UI Components**: shadcn/ui + Radix UI
+- **Animations**: Framer Motion
+- **Forms**: React Hook Form + Zod validation
+- **Auth**: NextAuth.js
+- **Typography**: Mulish font family
+- **Icons**: Lucide React
+
+## 🏃‍♂️ Getting Started
 
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Run linting
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+├── [locale]/           # Internationalized routes (en, fr, nl)
+├── api/auth/          # NextAuth.js configuration
+└── globals.css        # Limitless brand styles
 
-## Learn More
+components/
+├── ui/                # shadcn/ui components
+├── sections/          # Page sections (hero, pricing, etc.)
+├── auth/              # Authentication components
+└── seo/               # SEO components
 
-To learn more about Next.js, take a look at the following resources:
+messages/              # i18n translations
+lib/                   # Utilities and schemas
+hooks/                 # Custom hooks
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Design System
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application uses the Limitless.today brand colors:
+- Primary: Orange/amber (#d97706)
+- Background: Warm beige (#f7f5f2)
+- Accent: Light teal (#b8d4d9)
+- Text: Dark charcoal (#1a1a1a)
 
-## Deploy on Vercel
+## 🌐 Internationalization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Supported locales: `en`, `fr`, `nl`
+- Routes: `/{locale}/page`
+- Messages: `messages/{locale}.json`
+- Automatic locale detection via middleware
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📈 Performance Features
+
+- Turbopack development server
+- Image optimization with Next.js Image
+- Security headers configuration
+- Automatic compression
+- SEO metadata and structured data
