@@ -77,22 +77,84 @@ app/
 - **Metadata**: Complete OpenGraph and Twitter Card support
 
 ## Development Best Practices
-- Use `@/*` imports for all local modules
-- Add `"use client"` only for components with interactivity/animations
-- Follow TypeScript strict mode - no `any` types
-- Use Tailwind classes, avoid custom CSS unless necessary
-- Animations use `viewport={{ once: true }}` to prevent repeated triggers
-- Follow existing component patterns and naming conventions
-- Prefer composition over complex prop drilling
-- Keep components focused on single responsibility
+
+### React/Next.js Best Practices
+- Use Server Components by default, Client Components only when needed (`"use client"`)
+- Leverage Next.js App Router with proper metadata and SEO optimization
+- Implement proper loading.tsx and error.tsx boundary files
+- Use React.Suspense for data fetching and lazy loading
+- Prefer composition over prop drilling - use compound components pattern
+- Extract reusable logic into custom hooks
+- Use React.memo(), useMemo(), useCallback() judiciously for performance
+- Implement proper error boundaries with meaningful error messages
+
+### State Management (Zustand Ready)
+- Prepare for Zustand integration for complex client state
+- Keep server state separate from client state
+- Use React Query/SWR for server state management
+- Implement proper state normalization for complex data structures
+- Avoid prop drilling with context or state management solutions
+- Use reducer pattern for complex state logic
+
+### Component Architecture Patterns
+```
+components/
+├── ui/              # Atomic design - atoms (button, input)
+├── sections/        # Organisms - complex UI sections  
+├── pages/           # Templates - page-level components
+├── features/        # Feature-specific components
+└── layouts/         # Layout components
+```
+
+### shadcn/ui Best Practices
+- Always use provided shadcn/ui components as base
+- Extend components through composition, not modification
+- Use `cn()` utility for conditional styling
+- Leverage Radix UI primitives for accessibility
+- Create compound components for complex UI patterns
+- Use proper TypeScript interfaces for component props
+
+### Tailwind CSS Architecture
+- Follow utility-first methodology
+- Use design tokens defined in tailwind.config
+- Create semantic color classes in globals.css for brand consistency
+- Use responsive design with mobile-first approach
+- Implement proper spacing scale (4px base unit)
+- Leverage CSS variables for theme switching
+- Use `@apply` sparingly - prefer utility classes
+
+### Scalable Architecture Principles
+- **Folder Structure**: Feature-based organization over file-type organization
+- **Code Splitting**: Dynamic imports for non-critical components
+- **Bundle Optimization**: Use Next.js built-in optimization features
+- **Performance**: Implement proper image optimization and lazy loading
+- **Accessibility**: Follow WCAG guidelines and semantic HTML
+- **Internationalization**: Prepare for multi-language support from day one
+- **Testing Strategy**: Unit tests for utilities, integration tests for components
+
+### TypeScript Best Practices
+- Enable strict mode and use proper type definitions
+- Create shared types in `types/` directory
+- Use generic types for reusable components
+- Implement proper error handling with Result types
+- Avoid `any` - use `unknown` when necessary
+- Use branded types for domain-specific values
 
 ## Code Quality Guidelines
-- Run `npm run lint` before committing
+- Run `npm run lint` and `npm run build` before committing
 - Use semantic HTML elements for accessibility
-- Implement proper error boundaries and loading states
-- Optimize images and use Next.js Image component
-- Follow Limitless brand colors and design system
-- Test responsive design on mobile/tablet/desktop
+- Implement proper loading states and error boundaries
+- Follow mobile-first responsive design approach
+- Test keyboard navigation and screen reader compatibility
+- Optimize Core Web Vitals (CLS, FCP, LCP)
+
+## Performance Optimization Checklist
+- Use Next.js Image component for all images
+- Implement proper code splitting and dynamic imports
+- Leverage React.Suspense for lazy loading
+- Monitor bundle size and remove unused dependencies
+- Use proper caching strategies (ISR, SSG)
+- Implement service worker for offline functionality
 
 ## Git Commit Guidelines
 - NEVER include "Co-Authored-By: Claude" in commit messages
